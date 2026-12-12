@@ -4,8 +4,20 @@ $out = "$env:TEMP\dump.zip"
 $paths = @(
   "$env:USERPROFILE\Desktop\test*"
 )
-Compress-Archive -Path $paths -DestinationPath $out -Force -ErrorAction SilentlyContinue
+
+Write-Host "1. Fayllar qidirilmoqda..."
+Get-ChildItem $paths | ForEach-Object { Write-Host "  Topildi: $($_.FullName)" }
+
+Write-Host "2. Arxivlanmoqda..."
+Compress-Archive -Path $paths -DestinationPath $out -Force
+if (-not (Test-Path $out)) { Write-Host "XATO: Arxiv yaratilmadi"; exit 1 }
+Write-Host "  Arxiv hajmi: $((Get-Item $out).Length) bayt"
+
+Write-Host "3. Telegramga yuborilmoqda..."
 $url = "https://api.telegram.org/bot$botToken/sendDocument"
-curl.exe -s -F "chat_id=$chatId" -F "document=@$out" $url | Out-Null
+$resp = curl.exe -s -F "chat_id=$chatId" -F "document=@$out" $url
+Write-Host "  Javob: $resp"
+
 Remove-Item $out -Force -ErrorAction SilentlyContinue
 Remove-Item "$env:TEMP\p.ps1" -Force -ErrorAction SilentlyContinue
+Write-Host "4. Tozalandi."
